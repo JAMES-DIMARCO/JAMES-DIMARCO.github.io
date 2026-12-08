@@ -30,7 +30,8 @@ export const siteConfig = {
     {
     name: "RF Telemetry System",
     description:
-      "Designed a custom STM32 PCB and wrote embedded C firmware to integrate GPS and IMU sensors, transmitting live telemetry up to 3 miles over a LoRa RF link. Built an ESP32 ground station receiver and a Python dashboard to display the device's live location and orientation.",
+      "Designed a custom STM32 PCB and wrote embedded C firmware to integrate GPS and IMU sensors, transmitting live telemetry up to 1.5 miles over a LoRa RF link. Built an ESP32 ground station receiver and a Python dashboard to display the device's live location and orientation.",
+    link: "/rf-telemetry",
     skills: [
       "Embedded C",
       "STM32",

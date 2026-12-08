@@ -1,0 +1,152 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+---
+
+<Header />
+
+<main style="max-width: 900px; margin: 80px auto; padding: 20px;">
+
+  <h1 style="font-size: 2rem; margin-bottom: 10px;">
+    RF Telemetry System
+  </h1>
+
+  <p style="font-size: 1.1rem; color: #555; margin-bottom: 40px;">
+    Long-range telemetry system built around a custom STM32 PCB that reads GPS and IMU
+    sensors and transmits live data up to 1.5 miles over a 915 MHz LoRa RF link.
+  </p>
+
+  <!-- Hardware Section -->
+  <section style="margin-bottom: 60px;">
+    <h2 style="margin-bottom: 15px;">Hardware Implementation</h2>
+
+    <img
+      src="/images/rf-telemetry-pcb.png"
+      alt="3D render of the RF telemetry PCB"
+      style="width: 100%; max-width: 750px; margin-bottom: 20px;"
+    />
+
+    <p style="color: #555; margin-bottom: 30px;">
+      Two-layer carrier PCB designed in KiCad. The STM32, IMU, and GPS modules plug into
+      the board, and the LoRa transceiver connects through a 6-pin SPI header.
+    </p>
+
+    <img
+      src="/images/rf-telemetry-schematic.svg"
+      alt="Schematic of the RF telemetry PCB"
+      style="width: 100%; max-width: 750px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 10px; margin-bottom: 20px;"
+    />
+
+    <p style="color: #555;">
+      Schematic: IMU on I2C with 5.1kΩ pull-ups, GPS on UART, and the LoRa radio on SPI.
+    </p>
+  </section>
+
+  <!-- Parts Section -->
+  <section style="margin-bottom: 60px;">
+    <h2 style="margin-bottom: 20px;">Main Components</h2>
+
+    <div style="display: grid; gap: 15px;">
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>STM32F103C8T6</strong>
+        <p style="color: #555; margin-top: 5px;">
+          ARM Cortex-M3 microcontroller running the flight firmware, written in C with the STM32 HAL.
+        </p>
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>Semtech SX1276 LoRa Transceiver</strong>
+        <p style="color: #555; margin-top: 5px;">
+          915 MHz radio at +20 dBm and spreading factor 8, driven over SPI.
+        </p>
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>InvenSense MPU-6050 IMU</strong>
+        <p style="color: #555; margin-top: 5px;">
+          6-axis accelerometer and gyroscope, read over I2C.
+        </p>
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>u-blox NEO-6M GPS</strong>
+        <p style="color: #555; margin-top: 5px;">
+          GPS receiver streaming NMEA sentences over UART.
+        </p>
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>ESP32 LoRa Ground Station</strong>
+        <p style="color: #555; margin-top: 5px;">
+          ESP32 with an onboard LoRa radio and an OLED display for receiving packets.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Overview Section -->
+  <section style="margin-bottom: 60px;">
+    <h2 style="margin-bottom: 20px;">System Overview</h2>
+
+    <div style="display: grid; gap: 15px;">
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>Telemetry Node</strong>
+        <p style="color: #555; margin-top: 5px;">
+          Custom STM32 PCB running embedded C firmware that samples GPS and IMU sensors
+          and packs the readings into a 20-byte binary packet for transmission.
+        </p>
+      </div>
+
+      <div style="text-align: center; color: #999;">↓ 915 MHz LoRa RF link (up to 1.5 miles)</div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>Ground Station</strong>
+        <p style="color: #555; margin-top: 5px;">
+          ESP32-based receiver that decodes incoming packets, scales the raw readings to
+          physical units, and streams them to a computer over serial.
+        </p>
+      </div>
+
+      <div style="text-align: center; color: #999;">↓</div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        <strong>Python Dashboard</strong>
+        <p style="color: #555; margin-top: 5px;">
+          Fuses accelerometer and gyroscope data with a complementary filter to show the
+          device's orientation as a live 3D model, alongside real-time acceleration plots.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Highlights Section -->
+  <section style="margin-bottom: 60px;">
+    <h2 style="margin-bottom: 20px;">Technical Highlights</h2>
+
+    <div style="display: grid; gap: 15px;">
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        Custom two-layer PCB designed in KiCad integrating the microcontroller, sensors, and RF module
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        Register-level SX1276 driver written from the datasheet, with no LoRa library
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        Embedded C firmware for GPS (UART) and IMU (I2C) sensor integration
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        Long-range LoRa RF transmission with a range of up to 1.5 miles
+      </div>
+
+      <div style="background: #f9fafb; padding: 15px 20px; border-radius: 10px;">
+        Python dashboard with gyro bias calibration and complementary-filter orientation estimates
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<Footer />
