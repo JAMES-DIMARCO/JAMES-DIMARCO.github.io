@@ -116,7 +116,7 @@ export const siteConfig = {
       degree: "Master of Engineering Management",
       dateRange: "2024 - 2028",
       achievements: [
-        "3.75 GPA",
+        "3.83 GPA",
       ],
     },
     {
@@ -124,7 +124,7 @@ export const siteConfig = {
       degree: "Bachelor of Science in Computer Engineering",
       dateRange: "2024 - 2028",
       achievements: [
-        "3.67 GPA",
+        "3.59 GPA",
         "Dean's List all semesters",
         "Rose-Hulman Merit Scholar",
         "Alpha Tau Omega Fraternity Merit Scholar",
